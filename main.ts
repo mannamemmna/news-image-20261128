@@ -40,36 +40,38 @@ try {
   die(`cannot read ${src}: ${(e as Error).message}`);
 }
 
-// 1. signature: eight bytes that make the file a PNG and nothing else
-if (Buffer.compare(buf.subarray(0, 8), PNG_MAGIC) !== 0) {
-  const got = Array.from(buf.subarray(0, 8), (b) => b.toString(16).padStart(2, "0")).join(" ");
-  die(`${FILE} does not open with the PNG signature (got ${got})`);
+// Everything the brief promises about the artifact, checked in one place:
+// signature, byte cap, IHDR geometry against the side cap, and that the file
+// closes on an IEND chunk.  Each failure names what the file is instead of
+// what it should have been, and exits 1 before anything is written.
+function validate(buf: Buffer): { width: number; height: number } {
+  if (Buffer.compare(buf.subarray(0, 8), PNG_MAGIC) !== 0) {
+    const got = Array.from(buf.subarray(0, 8), (b) => b.toString(16).padStart(2, "0")).join(" ");
+    die(`${FILE} does not open with the PNG signature (got ${got})`);
+  }
+  if (buf.byteLength > MAX_BYTES) {
+    die(`${FILE} is ${buf.byteLength} bytes, over the ${MAX_BYTES} byte cap`);
+  }
+  // IHDR sits right after the signature and a four-byte chunk length, then the
+  // word "IHDR", then width and height as big-endian 32-bit integers.
+  if (buf.byteLength < 24 || buf.toString("ascii", 12, 16) !== "IHDR") {
+    die(`${FILE} has no IHDR chunk where a PNG must have one`);
+  }
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+  if (width === 0 || height === 0) {
+    die(`${FILE} declares a zero side: ${width}x${height}`);
+  }
+  if (width > MAX_SIDE || height > MAX_SIDE) {
+    die(`${FILE} is ${width}x${height}, over the ${MAX_SIDE}px side cap`);
+  }
+  if (!buf.subarray(buf.byteLength - 8).toString("ascii").includes("IEND")) {
+    die(`${FILE} does not end on an IEND chunk — the page is truncated`);
+  }
+  return { width, height };
 }
 
-// 2. size: the cap the brief sets, checked on the bytes we actually hold
-if (buf.byteLength > MAX_BYTES) {
-  die(`${FILE} is ${buf.byteLength} bytes, over the ${MAX_BYTES} byte cap`);
-}
-
-// 3. geometry: IHDR sits right after the signature and a four-byte length,
-//    then the word "IHDR", then width and height as big-endian 32-bit ints.
-if (buf.byteLength < 24 || buf.toString("ascii", 12, 16) !== "IHDR") {
-  die(`${FILE} has no IHDR chunk where a PNG must have one`);
-}
-const width = buf.readUInt32BE(16);
-const height = buf.readUInt32BE(20);
-if (width === 0 || height === 0) {
-  die(`${FILE} declares a zero side: ${width}x${height}`);
-}
-if (width > MAX_SIDE || height > MAX_SIDE) {
-  die(`${FILE} is ${width}x${height}, over the ${MAX_SIDE}px side cap`);
-}
-
-// 4. integrity: the file must end on the IEND chunk the format promises
-const tail = buf.subarray(buf.byteLength - 8).toString("ascii");
-if (!tail.includes("IEND")) {
-  die(`${FILE} does not end on an IEND chunk — the page is truncated`);
-}
+const { width, height } = validate(buf);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
