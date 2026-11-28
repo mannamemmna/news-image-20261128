@@ -187,8 +187,8 @@ def vr(d, x, y0, y1, fill=RULE):
 MASTHEAD = "THE WORLD DISPATCH"
 DATE_BIG = "SATURDAY 28 NOVEMBER 2026"
 DATE_SIDE_A = "49 STORIES \u00b7 9 REGIONS \u00b7 6 CONTINENTS"
-DATE_SIDE_B = ("DAY CHECK \u00b7 every item here was filed 26, 27 or 28 November 2026; "
-               "the page sums Saturday the 28th")
+DATE_SIDE_B = ("DAY CHECK \u00b7 filed 24\u201328 November 2026 \u00b7 hero, wire and sidebars all "
+               "filed Friday the 27th or Saturday the 28th")
 
 HERO_KICKER = "HERO \u00b7 THE GULF STANDOFF"
 HERO_HEAD = "US FIRES ON A BLOCKADE RUNNER; IRAN VOWS TO BREAK IT"
@@ -268,8 +268,8 @@ REGIONS = [
          "EURONEWS \u00b7 FRI \u00b7 'odd arrogance' against 'cheap political "
          "manoeuvre', over the same budget and the same vote"),
         ("UK migration at 77,000",
-         "ONS \u00b7 FRI \u00b7 lowest since 1997; Burnham reopens rejoining Brussels; "
-         "carbon tax and youth mobility agreed"),
+         "ONS \u00b7 THU \u00b7 the lowest since 1997 outside the pandemic, from 204,000 a "
+         "year earlier; Burnham: Brexit only 'weakened' the border"),
     ]),
     ("MIDDLE EAST & AFRICA", [
         ("Kuwait summons Tehran",

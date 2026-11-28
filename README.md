@@ -15,7 +15,7 @@ proving it is a real PNG inside the caps.
 | Band | Content |
 | --- | --- |
 | Masthead + date band | `THE WORLD DISPATCH`, edition line, and the date **SATURDAY 28 NOVEMBER 2026** as the largest line on the sheet |
-| Day check ribbon | every item was filed 26, 27 or 28 November 2026 — nothing from an earlier week |
+| Day check ribbon | filed 24–28 November 2026; the hero, the 15-item wire and both sidebars were filed Friday the 27th or Saturday the 28th |
 | Hero | US CENTCOM aircraft disable a blockade runner leaving Bandar Abbas; Iran's navy commander says breaking the blockade "is underway" |
 | Claims legend | six attributed positions: US, Iran, Italy, Kuwait, Saudi, oil market |
 | Schematic | drawn Strait of Hormuz / Gulf of Oman: shorelines, the narrows, claimed mines off Bandar Abbas, the blockade line across the mouth, the struck vessel, redirected traffic turning back — labelled, "not to scale" |
