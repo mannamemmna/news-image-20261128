@@ -462,13 +462,13 @@ def render():
                "hero.dek", limit=5) + 6
     say(d, (pad + 12, cy), HERO_STAMP, MONO, 9, INK_FAINT, hbox, "hero.stamp")
     cy += 15
-    # schematic left, claims legend right
+    # schematic left, claims legend right — the pair fills the panel to its foot
     sch_x1 = pad + 12 + 356
-    gulf_schematic(d, pad + 12, cy, sch_x1, cy + 116)
+    gulf_schematic(d, pad + 12, cy, sch_x1, cy + 136)
     lx = sch_x1 + 10
     say(d, (lx, cy - 1), "WHO SAYS WHAT", SANS_B, 10, INK, hbox, "hero.legend")
     for i, (who, col, txt) in enumerate(CLAIMS):
-        ry = cy + 13 + i * 17
+        ry = cy + 16 + i * 21
         d.rectangle([lx, ry + 2, lx + 3, ry + 14], fill=col)
         say(d, (lx + 8, ry), who, SANS_B, 9, col, hbox, "claim." + who)
         say(d, (lx + 48, ry), txt, SANS, 9, INK_DIM, hbox, "claimt." + who)
