@@ -191,16 +191,17 @@ DATE_SIDE_B = ("DAY CHECK \u00b7 filed 24\u201328 November 2026 \u00b7 hero, wir
                "filed Friday the 27th or Saturday the 28th")
 
 HERO_KICKER = "HERO \u00b7 THE GULF STANDOFF"
-HERO_HEAD = "US FIRES ON A BLOCKADE RUNNER; IRAN VOWS TO BREAK IT"
-HERO_DEK = ("Central Command says aircraft hit the stern of the Palau-flagged M/V "
-            "Pacific Archer after it left Bandar Abbas: propulsion disabled, civilian "
-            "crew unhurt. It calls it the sixth vessel disabled and the 158th "
-            "redirected since the blockade of Iran's ports resumed in July. Tehran's "
-            "navy commander: \u201cbreaking through the enemy blockade is underway.\u201d")
-HERO_STAMP = "SOURCES: CENTCOM \u00b7 REUTERS \u00b7 AFP \u00b7 AL JAZEERA \u00b7 TVNZ \u00b7 THE HILL \u00b7 FRI 22:13Z"
+HERO_HEAD = "US DISABLES A BLOCKADE RUNNER; IRAN VOWS TO BREAK IT"
+HERO_DEK = ("Central Command says an aircraft disabled the Palau-flagged M/V Pacific Archer in "
+            "the Gulf of Oman on Thursday: precision munitions at the stern, crew unhurt. "
+            "Tehran's answer came Saturday, in its own state media \u2014 supreme-leader adviser "
+            "Mokhber: \u201cneither will the Strait of Hormuz be reopened, nor will we allow the "
+            "blockade to remain in place\u201d \u2014 with the IRGC navy chief calling the \u201czero "
+            "hour\u201d to break it imminent.")
+HERO_STAMP = "SOURCES: CENTCOM \u00b7 REUTERS \u00b7 AP \u00b7 TVNZ \u00b7 DAWN SAT 28 \u00b7 AJEL SAT 28 \u00b7 FRI 22:13Z"
 
 CLAIMS = [
-    ("US", CYAN, "6 disabled, 158 redirected since July"),
+    ("US", CYAN, "blockade of Iranian ports reinstated 14 July"),
     ("IRAN", RED, "IRGC: action \u201cin air and at sea\u201d"),
     ("ITALY", AMBER, "Kuwait drone \u201cmade in Iran\u201d \u2014 Tajani"),
     ("KUWAIT", INK, "protest note cites Resolution 2817"),
@@ -210,9 +211,10 @@ CLAIMS = [
 
 RAIL = [
     ("SPAIN VOTES TOMORROW", RED,
-     "PP near 31%, S\u00e1nchez 29%, Vox 18%. All but one poll put PP plus Vox over "
-     "176 of 350 seats \u2014 the only majority on offer in Madrid.",
-     "REUTERS \u00b7 EL PA\u00cdS \u00b7 EURONEWS \u00b7 VOTING SUN 29 NOV"),
+     "Campaign shut Friday: S\u00e1nchez before 12,000 in Madrid, Feij\u00f3o in Seville, Abascal in a "
+     "Valencia bullring. Polls have the PP first; whether PP and Vox reach 176 of 350 is "
+     "the whole question.",
+     "BBC \u00b7 AFP \u00b7 EFE \u00b7 POLITICO \u00b7 VOTING SUN 29 NOV"),
     ("KYIV SENDS A BLACK SEA TRUCE", AMBER,
      "\u201cWe are ready for a ceasefire,\u201d Sybiha says, to move grain again; India, "
      "T\u00fcrkiye and Egypt mediate. Moscow wants oil written into the terms.",
@@ -402,7 +404,7 @@ def gulf_schematic(d, x0, y0, x1, y1, parent):
     lab(0.615, 0.28, "BLOCKADE LINE", CYAN, size=9)
     lab(0.34, 0.60, "MINES CLAIMED", RED, size=9)
     lab(0.66, 0.56, "M/V PACIFIC ARCHER", INK, size=9)
-    lab(0.50, 0.68, "158 REDIRECTED", AMBER, size=9)
+    lab(0.50, 0.68, "TRAFFIC TURNING BACK", AMBER, size=9)
     lab(0.80, 0.06, "KUWAIT CITY", AMBER, size=9)
     kx, ky = pt(0.78, 0.10)
     d.ellipse([kx - 3, ky - 3, kx + 3, ky + 3], fill=AMBER)
