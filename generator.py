@@ -205,7 +205,7 @@ CLAIMS = [
     ("ITALY", AMBER, "Kuwait drone \u201cmade in Iran\u201d \u2014 Tajani"),
     ("KUWAIT", INK, "protest note cites Resolution 2817"),
     ("SAUDI", GREEN, "PIF tower hit again, 11 injured"),
-    ("OIL", AMBER, "Brent $90.84; mines claimed in Hormuz"),
+    ("OIL", AMBER, "Brent $95.44; Hormuz mines claimed"),
 ]
 
 RAIL = [
@@ -306,13 +306,14 @@ MARKETS = [
     ("DOW", "50,774.94", "+1.2%", GREEN),
     ("NASDAQ", "24,129.50", "+2.3%", GREEN),
     ("RUSSELL 2K", "2,742.70", "+1.4%", GREEN),
-    ("BRENT", "$90.84", "-0.9%", RED),
+    ("BRENT", "$95.44", "-1.2%", RED),
     ("GOLD", "$3,633", "+1.6%", GREEN),
     ("BITCOIN", "$61,573", "", INK_DIM),
     ("US 10-YR", "4.928%", "", INK_DIM),
 ]
-MARKETS_NOTE = ("Friday's holiday-shortened close, 1 p.m. ET \u00b7 AP, CNBC, ATFX, The Boombust "
-                "\u00b7 the Dow's best week in more than a year, +3.4% \u00b7 VIX 23.81 \u00b7 dollar index 104.0")
+MARKETS_NOTE = ("Friday's holiday-shortened close, 1 p.m. ET \u00b7 AP, CNBC, Reuters \u00b7 the Nasdaq's "
+                "+6.7% caps the best week in years \u00b7 OPEC+ meets Sunday on 2027 quotas \u00b7 "
+                "VIX 23.81 \u00b7 dollar index 104.0")
 
 BRIEF = ("VENEZUELA to repeal the law barring opponents from office \u00b7 ARGENTINA's Senate bars "
          "the central bank from funding deficits \u00b7 SERBIA names Sa\u00e1\u010di\u0107 for the 27 December "
@@ -322,7 +323,7 @@ BRIEF = ("VENEZUELA to repeal the law barring opponents from office \u00b7 ARGEN
          "agent against pirate sites \u00b7 freeze-dried poutine flies to the ISS")
 
 FOOT = ("SOURCES: Reuters \u00b7 AP \u00b7 AFP \u00b7 Al Jazeera \u00b7 France 24 \u00b7 Euronews \u00b7 RNZ \u00b7 TVNZ "
-        "\u00b7 The Hill \u00b7 Dawn \u00b7 Arab News \u00b7 NDTV \u00b7 SBS \u00b7 El Pa\u00eds \u00b7 CNBC \u00b7 ATFX "
+        "\u00b7 The Hill \u00b7 Dawn \u00b7 Arab News \u00b7 NDTV \u00b7 SBS \u00b7 El Pa\u00eds \u00b7 CNBC "
         "\u00b7 RFE/RL \u00b7 The New Arab")
 
 
