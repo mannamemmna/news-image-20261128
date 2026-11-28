@@ -102,6 +102,16 @@ class QA:
                                  % (tag, (round(x0), round(y0), round(x1), round(y1)),
                                     (round(cx0), round(cy0), round(cx1), round(cy1))))
 
+    def contain(self, tag, box, parent):
+        """Shapes are marks too: a drawn panel that runs past its band lands on
+        the next band, which dark fills hide from any ink-density check."""
+        x0, y0, x1, y1 = box
+        px0, py0, px1, py1 = parent
+        if x1 > px1 or y1 > py1 or x0 < px0 or y0 < py0:
+            self.problems.append("drawn %s escapes its band: %s not inside %s"
+                                 % (tag, (round(x0), round(y0), round(x1), round(y1)),
+                                    (round(px0), round(py0), round(px1), round(py1))))
+
     def report(self):
         if self.problems:
             raise SystemExit("LAYOUT QA FAILED:\n  " + "\n  ".join(self.problems))
@@ -317,11 +327,12 @@ FOOT = ("SOURCES: Reuters \u00b7 AP \u00b7 AFP \u00b7 Al Jazeera \u00b7 France 2
 
 
 # --------------------------------------------------------- hero schematic -----
-def gulf_schematic(d, x0, y0, x1, y1):
+def gulf_schematic(d, x0, y0, x1, y1, parent):
     """A labelled schematic of the Strait of Hormuz and the Gulf of Oman:
     the Iranian shore above, the Arabian shore below, claimed mines off Bandar
     Abbas, the blockade line across the mouth, the struck vessel in the channel
     and the redirected traffic turning back to port."""
+    QA_PAGE.contain("gulf schematic", (x0, y0, x1, y1), parent)
     d.rectangle([x0, y0, x1, y1], fill=WATER, outline=RULE)
     w = float(x1 - x0)
     h = float(y1 - y0)
@@ -462,13 +473,15 @@ def render():
                "hero.dek", limit=5) + 6
     say(d, (pad + 12, cy), HERO_STAMP, MONO, 9, INK_FAINT, hbox, "hero.stamp")
     cy += 15
-    # schematic left, claims legend right — the pair fills the panel to its foot
+    # schematic left, claims legend right; the drawing box is DERIVED from the
+    # band rather than hard-coded, so it cannot run past the panel it lives in
     sch_x1 = pad + 12 + 356
-    gulf_schematic(d, pad + 12, cy, sch_x1, cy + 136)
+    sch_y1 = (y + h) - 6
+    gulf_schematic(d, pad + 12, cy, sch_x1, sch_y1, hbox)
     lx = sch_x1 + 10
     say(d, (lx, cy - 1), "WHO SAYS WHAT", SANS_B, 10, INK, hbox, "hero.legend")
     for i, (who, col, txt) in enumerate(CLAIMS):
-        ry = cy + 16 + i * 21
+        ry = cy + 13 + i * 17
         d.rectangle([lx, ry + 2, lx + 3, ry + 14], fill=col)
         say(d, (lx + 8, ry), who, SANS_B, 9, col, hbox, "claim." + who)
         say(d, (lx + 48, ry), txt, SANS, 9, INK_DIM, hbox, "claimt." + who)
